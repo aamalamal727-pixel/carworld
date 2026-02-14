@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body class="bg-primary">
+    <div class="container">
+      <h1 class="fw-bold text-center mb-5">CAR WORLD</h1>
+      <div class="row d-flex justify-content-center">
+        <div class="col-md-4">
+          <div class="card bg-light shadow p-4">
+            <h5 class="mb-3 fw-bold">car name</h5>
+            <input type="text" placeholder="car brand" class="form-control mb-3" id="carName">
+            <h5 class="fw-bold mb-3">car price</h5>
+            <input type="text" class="form-control mb-3" placeholder="price" id="carPrice">
+            <h5 class="fw-bold mb-3">key</h5>
+            <input type="text" class="form-control mb-3" placeholder="key" id="carKey">
+            
+<button class="btn btn-dark mb-3 w-50" onclick="storeData()">Store Data</button>
+          </div>
+          
+        </div>
+        <div class="col-md-4">
+          <div class="card bg-light shadow p-4">
+            <h5 class="fw-bold mb-3">Retrive Key</h5>
+            <input type="text" placeholder="Enter Key to retrive item" class="form-control mb-3" id="retrivekey">
+            <button class="btn btn-dark mt-3 w-50" onclick="retriveData()">Retrive Data</button>
+            <p id="result"></p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card bg-light shadow p-4">
+            <h5 class="fw-bold mb-3">Remove Data</h5>
+            <input type="text" placeholder="Enter Key to remove item" class="form-control mb-3" id="removekey">
+            <button class="btn btn-dark mb-3 w-50" onclick="removeData()">Remove Data</button>
+            <p id="r"></p>
+          </div>
+        </div>
+
+      </div>
+      <div class="mt-4">
+        <button class="btn btn-dark w-100 fw-bold" onclick="clearRecord()">Clear All Record</button>
+      </div>
+    </div>
+    <script>
+    function storeData(){
+      const name=carName.value;
+      const price=carPrice.value;
+      const key=carKey.value
+      if(name==""||price==""||key==""){
+        alert("please fill all fields")
+        return;
+      }
+      const car={"name":name,"price":price};
+      localStorage.setItem(key,JSON.stringify(car))
+      alert("data stored successfully")
+      carName.value=""
+      carPrice.value=""
+      carKey.value=""
+
+    }
+    function retriveData(){
+      const key=retrivekey.value;
+      if(key==""){
+        result.textContent="please enter a key"
+        return;
+      }
+      const Data=localStorage.getItem(key);
+      if(Data===null){
+        result.textContent="no data found"
+        return;
+      }
+      const car=JSON.parse(Data)
+      result.textContent=`Car:${car.name},Price:${car.price}`
+    }
+    function removeData(){
+      const key=removekey.value.trim();
+      if(key==""){
+        alert("please enter a key")
+        return;
+      }
+      if(localStorage.getItem(key)===null){
+        alert("key not found")
+        return;
+      }
+      localStorage.removeItem(key)
+       alert("data removed successfully")
+      removekey.value="";
+
+
+    }
+    function clearRecord(){
+      localStorage.clear()
+     
+    }
+    </script>
+  </body>
+</html>
